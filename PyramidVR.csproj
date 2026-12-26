@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Bauen: dotnet build -c Release -p:GameDir="D:\Steam\steamapps\common\How They Built the Pyramids"
+       Vorher die Mod 1-mal installieren, dann liegen BepInEx und die Unity.XR-Dateien im Spielordner. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>PyramidVR</AssemblyName>
+    <Version>0.2.3</Version>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <Managed>$(GameDir)/Pyramid_Data/Managed</Managed>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="assets/t3nt4ra.png" LogicalName="t3nt4ra.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(Managed)/Assembly-CSharp.dll;$(Managed)/FishNet.Runtime.dll;$(Managed)/Unity.InputSystem.dll;$(Managed)/Unity.RenderPipelines.Core.Runtime.dll;$(Managed)/Unity.RenderPipelines.Universal.Runtime.dll;$(Managed)/UnityEngine.UI.dll;$(Managed)/Unity.TextMeshPro.dll;$(Managed)/UnityEngine.dll;$(Managed)/UnityEngine.*Module.dll" Private="false" />
+    <Reference Include="$(GameDir)/BepInEx/core/BepInEx.dll;$(GameDir)/BepInEx/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(GameDir)/BepInEx/plugins/PyramidVR/Unity.XR.*.dll" Private="false" />
+  </ItemGroup>
+</Project>
