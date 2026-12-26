@@ -8,6 +8,8 @@ Spiele [How They Built the Pyramids](https://store.steampowered.com/app/5458210/
 
 **Von Marcus Jegszent, [VRgamingworld](https://vrgamingworld.de/?utm_source=github&utm_medium=referral&utm_content=how-they-built-the-pyramids-vr-mod)**, meinem Blog für VR-Mods, Anleitungen und Tests.
 
+**[Ausführliche Anleitung mit Bildern im Blog](https://vrgamingworld.de/how-they-built-the-pyramids-vr-mod/?utm_source=github&utm_medium=referral&utm_content=how-they-built-the-pyramids-vr-mod)** · **[Video auf YouTube](https://youtu.be/phyS_ypzbGg)**
+
 *English version below.*
 
 ![Hauptmenü von How They Built the Pyramids in VR mit T3nT4ra, dem Maskottchen von VRgamingworld](assets/menu-vr.jpg)
@@ -61,6 +63,8 @@ Einstellungen: `BepInEx/config/de.vrgamingworld.pyramidvr.cfg` im Spielordner.
 - Fehler melden: Issue öffnen und `BepInEx/LogOutput.log` anhängen.
 
 ## English
+
+[Illustrated guide (German)](https://vrgamingworld.de/how-they-built-the-pyramids-vr-mod/?utm_source=github&utm_medium=referral&utm_content=how-they-built-the-pyramids-vr-mod) · [Video (German)](https://youtu.be/phyS_ypzbGg)
 
 Play How They Built the Pyramids fully in VR: head tracking, hand aiming, hands on your controllers, laser pointer menus. Free, unofficial fan mod by Marcus Jegszent, VRgamingworld.
 
