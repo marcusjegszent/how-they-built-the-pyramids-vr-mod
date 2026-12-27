@@ -64,7 +64,7 @@ Einstellungen: `BepInEx/config/de.vrgamingworld.pyramidvr.cfg` im Spielordner.
 
 ## English
 
-[Illustrated guide (German)](https://vrgamingworld.de/how-they-built-the-pyramids-vr-mod/?utm_source=github&utm_medium=referral&utm_content=how-they-built-the-pyramids-vr-mod) · [Video (German)](https://youtu.be/phyS_ypzbGg)
+[Illustrated guide (German)](https://vrgamingworld.de/how-they-built-the-pyramids-vr-mod/?utm_source=github&utm_medium=referral&utm_content=how-they-built-the-pyramids-vr-mod) · [Video (German, English subtitles)](https://youtu.be/phyS_ypzbGg)
 
 Play How They Built the Pyramids fully in VR: head tracking, hand aiming, hands on your controllers, laser pointer menus. Free, unofficial fan mod by Marcus Jegszent, VRgamingworld.
 
