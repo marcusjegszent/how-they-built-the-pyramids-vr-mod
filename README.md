@@ -23,6 +23,16 @@ Spiele [How They Built the Pyramids](https://store.steampowered.com/app/5458210/
 - T3nT4ra, das Maskottchen von VRgamingworld, begrüßt dich im Hauptmenü (abschaltbar: `Mascot = false`)
 - Laufen mit dem Stick, Drehen in Schritten oder weich
 
+## Neu in Version 0.2.4
+
+- Klicks im Bauplanmenü und in anderen Menüs kommen zuverlässiger an, auch wenn die Hand beim Drücken etwas wackelt
+- Im Bauplanmenü ist die ganze Karte anklickbar, nicht nur der gelbe Knopf
+- B mit dem Hammer: kurz drücken legt den gewählten Bauplan weg, gedrückt halten reißt das anvisierte Bauteil ab
+- Ein Hinweis an der Hand zeigt, was B gerade bewirkt, oder warum ein Bauteil nicht weg kann
+- Die Hammerleiste zeigt jetzt überall Controller-Symbole statt der Tastaturtasten Q, R und E
+
+Danke an silentbob6668 für das Feedback auf YouTube.
+
 ## Was du brauchst
 
 - Das Spiel auf Steam (getestet mit Version 0.44.0) und einen Windows-PC
@@ -47,7 +57,10 @@ Windows kann vor der Datei warnen, weil sie nicht signiert ist. Entfernen: `Dein
 | Rechter Trigger oder Griff | Greifen, schöpfen, gießen, setzen |
 | Linker Trigger | Pusten (mit dem Kopf zielen), mit Hammer: Baupläne |
 | A / B | Springen / Ablegen, im Menü zurück |
-| X / Y | Benutzen / Hammer |
+| B gedrückt halten | Bauteil abreißen, auf das du aus der Nähe zeigst. Die Startformen gibt das Spiel erst ab 1.000 Ziegeln frei. |
+| B kurz (mit Hammer) | Bauplan weglegen, danach den Hammer |
+| X / Y | Benutzen, mit Hammer gehalten: versetzen / Hammer |
+| Rechter Griff mit Hammer | Bauteil drehen |
 | Linker Griff | Werfen |
 | Menütaste links | Pause |
 | F7 / F8 / F9 | Zielen Hand oder Kopf / Blick ausrichten / Farbeffekte |
@@ -74,7 +87,9 @@ Play How They Built the Pyramids fully in VR: head tracking, hand aiming, hands 
 
 Tested only with Meta Quest 3 via Virtual Desktop (VDXR) and game version 0.44.0. Co-op is untested, so back up your saves. Uninstall with `Deinstallieren.cmd`. The code is MIT licensed. The VRgamingworld name and logo and the mascot T3nT4ra are not, all rights reserved.
 
-Controls: left stick move, right stick turn, right stick click next tool, right trigger or grip grab/scoop/pour/place, left trigger blow, A jump, B drop, X use, Y hammer, left menu button pause.
+New in 0.2.4: menu clicks register more reliably, even if your hand shakes a little, the whole blueprint card is clickable, a short press of B puts the blueprint away, holding B demolishes the part you point at from close up, and the hammer bar shows controller icons instead of Q, R and E.
+
+Controls: left stick move, right stick turn, right stick click next tool, right trigger or grip grab/scoop/pour/place, left trigger blow, A jump, B drop, X use, Y hammer. With the hammer: left trigger blueprints, right grip rotate, hold B demolish, tap B put the blueprint away. Also: left menu button pause.
 
 ## Mehr von VRgamingworld
 
