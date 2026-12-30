@@ -12,10 +12,10 @@ namespace PyramidVR
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Guid = "de.vrgamingworld.pyramidvr";
-        public const string Version = "0.2.3";
+        public const string Version = "0.2.4";
 
         internal static ManualLogSource Log;
-        internal static ConfigEntry<bool> EnableVR, SmoothTurn, PostProcessing, HandsFollow, HandAim, CarryAtHand, Mascot;
+        internal static ConfigEntry<bool> EnableVR, SmoothTurn, PostProcessing, HandsFollow, HandAim, CarryAtHand, Mascot, DemolishHint;
         internal static ConfigEntry<float> SnapAngle, SmoothSpeed, RenderScale, HudFov, HudDistance, HudScale;
 
         private void Awake()
@@ -31,6 +31,7 @@ namespace PyramidVR
             HandAim = Config.Bind("Steuerung", "AimWithHand", true, "Mit der rechten Hand zielen. false = mit dem Kopf. F7 schaltet im Spiel um.");
             CarryAtHand = Config.Bind("Steuerung", "CarryAtHand", true, "Schale und Ziegel haengen an der rechten Hand statt fest im Blick.");
             Mascot = Config.Bind("Anzeige", "Mascot", true, "T3nT4ra, das Maskottchen von VRgamingworld, im Hauptmenue zeigen.");
+            DemolishHint = Config.Bind("Anzeige", "DemolishHint", true, "Mit dem Hammer an der Hand anzeigen, dass B halten ein Bauteil abreisst.");
             HudScale = Config.Bind("Anzeige", "HudScale", 1.1f, new ConfigDescription("Mindestgroesse von Schrift und Symbolen in VR.", new AcceptableValueRange<float>(0.5f, 2f)));
             HudFov = Config.Bind("Anzeige", "HudFov", 52f, new ConfigDescription("Groesse der Anzeige in Grad (senkrecht).", new AcceptableValueRange<float>(30f, 90f)));
             HudDistance = Config.Bind("Anzeige", "HudDistance", 2f, new ConfigDescription("Abstand der Anzeige in Metern.", new AcceptableValueRange<float>(0.7f, 6f)));
@@ -58,6 +59,7 @@ namespace PyramidVR
                 go.AddComponent<VRScreen>();
                 go.AddComponent<VRPointer>();
                 go.AddComponent<VRMascot>();
+                go.AddComponent<VRHint>();
                 Log.LogInfo($"How They Built the Pyramids VR Mod {Version} by Marcus Jegszent, VRgamingworld (vrgamingworld.de) gestartet, Spielversion {Application.version}, Unity {Application.unityVersion}");
             }
             catch (Exception e)

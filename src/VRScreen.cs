@@ -86,6 +86,11 @@ namespace PyramidVR
             return true;
         }
 
+        /// <summary>Wo im Raum liegt dieser Bildschirmpixel?</summary>
+        public Vector3 World(Vector2 pixel) => _quad.TransformPoint(new Vector3(pixel.x / _rt.width - 0.5f, pixel.y / _rt.height - 0.5f, 0f));
+
+        public float PixelsPerDegree => _rt != null ? _rt.height / Plugin.HudFov.Value : 20f;
+
         private void Resize()
         {
             int w = Mathf.Max(320, Screen.width), h = Mathf.Max(200, Screen.height);

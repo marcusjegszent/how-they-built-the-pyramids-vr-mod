@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using HarmonyLib;
 using Pyramid.CameraRig;
 using Pyramid.Player;
@@ -76,6 +77,54 @@ namespace PyramidVR
         {
             var scale = Mathf.Max(____applied, Plugin.HudScale.Value);
             foreach (var c in ___scalers) if (c != null) c.referenceResolution = ___referenceResolution / scale;
+        }
+    }
+
+    /// <summary>Im Spiel gelten nur die Controller. Sonst schaltet eine wackelnde Maus am PC die Hinweise auf Tastaturtasten um.</summary>
+    [HarmonyPatch(typeof(InputDeviceWatch), "KeyboardMouseUsed")]
+    internal static class DeviceWatchPatch
+    {
+        private static bool Prefix(ref bool __result)
+        {
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (!VRPad.InGame || kb != null && kb.anyKey.wasPressedThisFrame) return true;
+            __result = false;
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Im Menue ist der Laser die Maus. Nur B und die Menuetaste gelten dort als Controller,
+    /// sonst wechselt das Spiel mitten im Klick zwischen Maus und Gamepad.
+    /// </summary>
+    [HarmonyPatch(typeof(InputDeviceWatch), "PadUsed")]
+    internal static class PadUsedPatch
+    {
+        private static bool Prefix(UnityEngine.InputSystem.Gamepad g, ref bool __result)
+        {
+            if (!VRPad.LaserMenu) return true;
+            __result = g.buttonEast.wasPressedThisFrame || g.startButton.wasPressedThisFrame;
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Die Hammerleiste nennt manche Tasten nur fett ("Q halten zum Abreissen"). Die erkennt das Spiel nicht als Taste
+    /// und zeigt sie auch mit Controller als Tastaturbuchstaben. Hier werden daraus Controller-Symbole.
+    /// </summary>
+    [HarmonyPatch(typeof(KeyGlyphs), nameof(KeyGlyphs.Translate))]
+    internal static class BoldKeyPatch
+    {
+        private static readonly Regex BoldKey = new Regex("<b>([A-Z]|MMB)</b>", RegexOptions.Compiled);
+
+        private static void Postfix(ref string __result, InputFamily family)
+        {
+            if (family == InputFamily.KeyboardMouse || string.IsNullOrEmpty(__result) || __result.IndexOf("<b>", System.StringComparison.Ordinal) < 0) return;
+            __result = BoldKey.Replace(__result, m =>
+            {
+                var name = KeyGlyphs.SpriteName(family, KeyGlyphs.PadIdOfKey(m.Groups[1].Value));
+                return name == null ? m.Value : KeyGlyphs.SpriteTag(name);
+            });
         }
     }
 }

@@ -7,6 +7,8 @@ namespace PyramidVR
     {
         public bool Tracked, StickClick, A, B, Grip, Trigger, Menu;
         public Vector2 Stick;
+        /// <summary>Wie weit der Trigger gezogen ist, 0 bis 1.</summary>
+        public float Pull;
     }
 
     /// <summary>Kopf und Controller direkt aus Unitys XR-Schnittstelle, 1-mal pro Frame.</summary>
@@ -21,11 +23,11 @@ namespace PyramidVR
         {
             if (_frame == Time.frameCount) return;
             _frame = Time.frameCount;
-            Left = Read(XRNode.LeftHand);
-            Right = Read(XRNode.RightHand);
+            Left = Read(XRNode.LeftHand, Left.Trigger);
+            Right = Read(XRNode.RightHand, Right.Trigger);
         }
 
-        private static Hand Read(XRNode node)
+        private static Hand Read(XRNode node, bool was)
         {
             var d = InputDevices.GetDeviceAtXRNode(node);
             var h = new Hand { Tracked = d.isValid };
@@ -38,7 +40,9 @@ namespace PyramidVR
             d.TryGetFeatureValue(CommonUsages.triggerButton, out h.Trigger);
             d.TryGetFeatureValue(CommonUsages.menuButton, out h.Menu);
             // Zusaetzlich der Analogwert, falls die Laufzeit den Knopfzustand nicht meldet.
-            if (d.TryGetFeatureValue(CommonUsages.trigger, out var t) && t > 0.45f) h.Trigger = true;
+            // Losgelassen gilt er erst unter 0.3, damit ein halb gezogener Trigger nicht flackert.
+            if (d.TryGetFeatureValue(CommonUsages.trigger, out var t) && t > (was ? 0.3f : 0.45f)) h.Trigger = true;
+            h.Pull = h.Trigger ? 1f : t;
             if (d.TryGetFeatureValue(CommonUsages.grip, out var g) && g > 0.6f) h.Grip = true;
             return h;
         }
